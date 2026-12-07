@@ -3,108 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var want = localStorage.getItem("lang") || (/^pt/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "pt" : "en");
+    var here = location.pathname.indexOf("/pt") === 0 ? "pt" : "en";
+    if (want !== here && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace((want === "pt" ? "/pt/" : "/") + location.hash);
+  } catch (e) {}
+</script>
 <title>Cesar Giupponi, Senior iOS Engineer</title>
 <meta name="description" content="Cesar Giupponi is a Senior iOS Engineer in Brazil who builds native iOS apps in Swift and SwiftUI, the backend they need, and AI features with LLMs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #eef0ee; --surface: #f8f9f8; --ink: #141816; --muted: #5b635f; --line: #d5dad6;
-    --kf-bg: #07130d; --kf-ink: #e9f2ec; --kf-muted: #9fb3a7; --kf-accent: #22c55e;
-    --rr-bg: #a9452f; --rr-ink: #fbf3e6; --rr-muted: #f1d3c4; --rr-card: #f6efe3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #181c1a; --surface: #1f2421; --ink: #e8ece9; --muted: #9aa49f; --line: #2f3632; }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Instrument Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  /* Hero */
-  .hero { padding: 88px 24px 72px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
-  .hero h1 { font-size: clamp(48px, 8vw, 96px); line-height: 0.95; font-weight: 700; font-stretch: 78%; letter-spacing: -0.02em; margin: 0 0 24px; }
-  .hero .lede { font-size: 21px; line-height: 1.45; max-width: 34em; margin: 0 0 28px; }
-  .hero .lede strong { font-weight: 600; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-weight: 600; }
-  .shelf { display: flex; gap: 20px; }
-  .shelf a { display: grid; justify-items: center; gap: 10px; text-decoration: none; font-size: 15px; font-weight: 600; }
-  .shelf img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 0 0 1px var(--line); }
-  .shelf small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: -8px; }
-
-  /* App bands */
-  .app { padding: 80px 0; }
-  .app .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-  .app h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1; font-weight: 700; font-stretch: 85%; letter-spacing: -0.015em; margin: 0 0 6px; }
-  .app .kind { margin: 0 0 24px; font-size: 17px; }
-  .app p { margin: 0 0 16px; max-width: 36em; }
-  .app ul { margin: 20px 0 28px; padding: 0; list-style: none; }
-  .app li { padding: 10px 0; border-top: 1px solid; font-size: 16px; }
-  .app li:last-child { border-bottom: 1px solid; }
-  .store { display: inline-block; font-weight: 600; padding: 10px 18px; border-radius: 999px; text-decoration: none; margin: 0 8px 8px 0; }
-  .shots { display: flex; gap: 16px; justify-content: flex-end; padding-bottom: 32px; }
-  .shots img { width: calc((100% - 32px) / 3); max-width: 220px; aspect-ratio: 400 / 869; object-fit: cover; border-radius: 22px; }
-  .shots img:nth-child(2) { transform: translateY(32px); }
-
-  .kickflow { background: var(--kf-bg); color: var(--kf-ink); }
-  .kickflow .kind { color: var(--kf-muted); }
-  .kickflow li { border-color: #1d3327; }
-  .kickflow .store { background: var(--kf-accent); color: #04140b; }
-  .kickflow .store.ghost { background: transparent; color: var(--kf-ink); box-shadow: inset 0 0 0 1px #2c4a39; }
-
-  .rowrest { background: var(--rr-bg); color: var(--rr-ink); }
-  .rowrest h2 { font-family: Georgia, "Times New Roman", serif; font-stretch: normal; letter-spacing: -0.01em; }
-  .rowrest .kind { color: var(--rr-muted); }
-  .rowrest li { border-color: #c4705b; }
-  .rowrest .store { background: var(--rr-card); color: #6e2a1b; }
-  .rowrest .store.ghost { background: transparent; color: var(--rr-ink); box-shadow: inset 0 0 0 1px #d38a75; }
-
-  /* Quiet sections */
-  section.plain { padding: 80px 0 0; }
-  section.plain h2 { font-size: 28px; font-weight: 700; font-stretch: 85%; margin: 0 0 28px; }
-  .work { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .work li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .work .when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; padding-top: 3px; }
-  .work h3 { font-size: 19px; margin: 0 0 4px; font-weight: 600; }
-  .work h3 span { font-weight: 400; color: var(--muted); }
-  .work p { margin: 0; max-width: 46em; }
-  .work .ghost-icon { width: 22px; height: 22px; border-radius: 6px; display: inline-block; vertical-align: -4px; margin-right: 8px; }
-
-  .story { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; max-width: 760px; }
-  .story h3 { font-size: 21px; margin: 0 0 12px; }
-  .story p { margin: 0 0 12px; }
-  .story p:last-child { margin: 0; }
-
-  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .skills h3 { font-size: 17px; margin: 0 0 8px; }
-  .skills p { margin: 0; color: var(--muted); }
-
-  footer { padding: 96px 0 64px; }
-  footer p { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; font-weight: 600; font-stretch: 85%; margin: 0 0 20px; max-width: 22em; }
-
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; padding-top: 56px; gap: 32px; }
-    .shelf { order: -1; }
-    .shelf img { width: 84px; height: 84px; border-radius: 19px; }
-    .app { padding: 64px 0; }
-    .app .grid { grid-template-columns: 1fr; gap: 40px; }
-    .shots { justify-content: flex-start; }
-    .work li { grid-template-columns: 1fr; gap: 4px; }
-    .skills { grid-template-columns: 1fr; gap: 24px; }
-  }
-</style>
+<link rel="stylesheet" href="/site.css">
+<link rel="alternate" hreflang="en" href="https://cesargiupponi.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://cesargiupponi.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://cesargiupponi.github.io/">
 </head>
 <body>
+
+<nav class="lang" aria-label="Language"><a href="/" aria-current="page">EN</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">PT</a></nav>
 
 <header class="wrap hero">
   <div>
     <h1>Cesar Giupponi</h1>
-    <p class="lede"><strong>Senior iOS Engineer.</strong> I build products end to end, from the SwiftUI app to the backend it needs, and I ship AI features with LLMs. 12+ years in software, 7+ in native iOS, across banking, fintech and AI startups. I live in Brazil and work remotely with US teams.</p>
+    <p class="lede"><strong>Senior iOS Engineer.</strong> I build products end to end, from the SwiftUI app to the backend it needs, and I ship AI features with LLMs. I make my own apps with AI agents, run by an agent harness I created. I have 4 apps of my own live on the App Store, each one designed, built and launched by me alone. 12+ years in software, 7+ in native iOS, across banking, fintech and AI startups. I live in Brazil, work remotely with US teams, and I am open to iOS and full-stack mobile roles.</p>
     <div class="links">
       <a href="https://www.linkedin.com/in/cesargiupponi/">LinkedIn</a>
       <a href="https://github.com/cesargiupponi">GitHub</a>
@@ -113,6 +36,8 @@
   <nav class="shelf" aria-label="My apps on the App Store">
     <a href="#kickflow"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ab/0a/f8/ab0af8e7-c92c-6f55-bf2b-d0954d06daf1/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/256x256bb.jpg" alt="">KickFlow<small>Football</small></a>
     <a href="#rowrest"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/0a/ff/d60affaf-0578-f427-e265-567c0533b9d7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg" alt="">Rowrest<small>Crochet</small></a>
+    <a href="#closetwise"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/49/5d/d5495dba-a41a-40c2-3de5-4ce9a1d5a787/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt="">Closetwise<small>Style</small></a>
+    <a href="#sciwise"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/7d/40/9a7d40c2-04b6-e9d7-72bd-bbabe6cd79fb/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt="">Sciwise<small>Exam prep</small></a>
   </nav>
 </header>
 
@@ -126,7 +51,7 @@
         <li>SwiftUI and Swift 6 concurrency, 75%+ test coverage</li>
         <li>Live Activities and push notifications for match events</li>
         <li>Backend in TypeScript on Firebase</li>
-        <li>Built alone with an AI-first workflow and CI on every change</li>
+        <li>Built alone with AI agents on my own harness, with CI on every change</li>
       </ul>
       <a class="store" href="https://apps.apple.com/us/app/kickflow-futebol-e-resultados/id6778988090">View on the App Store</a>
       <a class="store ghost" href="https://kickflow.app.br">Website</a>
@@ -149,7 +74,7 @@
         <li>SwiftUI for iPhone and iPad</li>
         <li>Private by design: patterns stay on the device</li>
         <li>In-app subscriptions with StoreKit 2</li>
-        <li>Built alone with the same AI-first workflow as KickFlow</li>
+        <li>Built alone with the same agents and harness as KickFlow</li>
       </ul>
       <a class="store" href="https://apps.apple.com/us/app/rowrest-crochet-knitting/id6832689022">View on the App Store</a>
       <a class="store ghost" href="https://rowrest.web.app">Website</a>
@@ -158,6 +83,52 @@
       <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/f1/bc/67f1bc3f-1372-11cc-b2be-beb0ee38397a/1-rows.png/400x0w.jpg" alt="Rowrest showing a pattern as a list of rows, with row 5 highlighted">
       <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0e/01/10/0e0110c4-5856-80fe-b1b8-0582fc5a315a/2-place.png/400x0w.jpg" alt="Rowrest keeping your place in a pattern">
       <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/ec/12/19ec1218-f6ff-f01f-bb04-1ca1fd15809d/3-original.png/400x0w.jpg" alt="Rowrest showing the original PDF page">
+    </div>
+  </div>
+</section>
+
+<section class="app closetwise" id="closetwise" aria-labelledby="cw-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="cw-title">Closetwise</h2>
+      <p class="kind">My outfit app, live on the App Store</p>
+      <p>Not sure your outfit works? Take a mirror photo and get a score from 0 to 10, one clear reason, and 2 fixes from clothes you already own. Your digital closet fills itself as you use it. Live since November 2026.</p>
+      <ul>
+        <li>An outfit score in seconds, powered by AI</li>
+        <li>Made for menswear and womenswear</li>
+        <li>Photos protected before they leave the phone</li>
+        <li>Streaks, goals and reminders that turn it into a daily habit</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/closetwise-outfit-planner/id6837381202">View on the App Store</a>
+      <a class="store ghost" href="https://closetwise.app">Website</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/5c/7a/5c5c7ade-f59a-f1bf-c97f-052693d73bdd/closetwise-01.png/400x0w.jpg" alt="Closetwise scoring an outfit 6 out of 10">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/fd/4a/e6fd4a43-cf2d-0795-00bf-335206da92d9/closetwise-02.png/400x0w.jpg" alt="Closetwise suggesting 2 fixes from clothes you own">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b0/92/21/b0922133-3463-5166-f22b-9a3e2355cb8d/closetwise-03.png/400x0w.jpg" alt="Closetwise digital closet sorted by category">
+    </div>
+  </div>
+</section>
+
+<section class="app sciwise" id="sciwise" aria-labelledby="sw-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="sw-title">Sciwise</h2>
+      <p class="kind">My exam prep app for future nurses, live on the App Store</p>
+      <p>Helps pre-nursing students pass the Science section of the TEAS, the entrance exam for nursing school. Short animated lessons, then practice questions in the real exam format, with a clear explanation for every wrong answer. Live since November 2026.</p>
+      <ul>
+        <li>24 narrated lessons of 90 seconds or less</li>
+        <li>192 practice questions, each one checked by a person</li>
+        <li>A free practice website that brings students to the app</li>
+        <li>Product, design, content and growth, all by me</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/sciwise-teas-7-science-prep/id6831611143">View on the App Store</a>
+      <a class="store ghost" href="https://getsciwise.com">Website</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3e/8d/35/3e8d3574-d9df-0c9f-e9db-d2ce59468bf7/sciwise-1.png/400x0w.jpg" alt="Sciwise animated lesson on blood flow through the heart">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/f4/79/64f47913-f9ee-f6c7-521b-fdf91a40ddb1/sciwise-2.png/400x0w.jpg" alt="Sciwise list of TEAS Science lessons">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/44/bf/77/44bf7782-5f82-be4a-0672-43935652fb51/sciwise-3.png/400x0w.jpg" alt="Sciwise countdown to the TEAS test date">
     </div>
   </div>
 </section>
@@ -226,13 +197,13 @@
       </div>
       <div>
         <h3>AI and delivery</h3>
-        <p>LLM integration, Claude Code, spec-driven development, XCTest, Swift Testing, snapshot tests, GitHub Actions, Fastlane, Xcode Cloud, TestFlight</p>
+        <p>LLM integration, AI agents, agent harness, Claude Code, spec-driven development, XCTest, Swift Testing, snapshot tests, GitHub Actions, Fastlane, Xcode Cloud, TestFlight</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>Open to Senior, Staff or Founding roles in iOS or iOS + backend. Remote, from Brazil.</p>
+    <p>Open to Senior, Staff or Founding roles in iOS or full-stack mobile, from the app to the backend. Remote, from Brazil.</p>
     <div class="links">
       <a href="https://www.linkedin.com/in/cesargiupponi/">Message me on LinkedIn</a>
       <a href="https://github.com/cesargiupponi">GitHub</a>
@@ -240,5 +211,6 @@
   </footer>
 </main>
 
+<script src="/site.js"></script>
 </body>
 </html>

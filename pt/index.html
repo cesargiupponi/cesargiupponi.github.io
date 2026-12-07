@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var want = localStorage.getItem("lang") || (/^pt/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "pt" : "en");
+    var here = location.pathname.indexOf("/pt") === 0 ? "pt" : "en";
+    if (want !== here && !/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) location.replace((want === "pt" ? "/pt/" : "/") + location.hash);
+  } catch (e) {}
+</script>
+<title>Cesar Giupponi, Engenheiro iOS Sênior</title>
+<meta name="description" content="Cesar Giupponi é Engenheiro iOS Sênior no Brasil. Cria apps iOS nativos em Swift e SwiftUI, o backend de que eles precisam e recursos de IA com LLMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="alternate" hreflang="en" href="https://cesargiupponi.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://cesargiupponi.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://cesargiupponi.github.io/">
+</head>
+<body>
+
+<nav class="lang" aria-label="Idioma"><a href="/" hreflang="en" lang="en">EN</a><a href="/pt/" aria-current="page">PT</a></nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Cesar Giupponi</h1>
+    <p class="lede"><strong>Engenheiro iOS Sênior.</strong> Construo produtos de ponta a ponta, do app em SwiftUI ao backend de que ele precisa, e entrego recursos de IA com LLMs. Desenvolvo meus apps com agentes de IA, coordenados por um harness de agentes que eu criei. Tenho 4 apps próprios no ar na App Store, cada um desenhado, construído e lançado só por mim. São mais de 12 anos em software e mais de 7 em iOS nativo, em bancos, fintechs e startups de IA. Moro no Brasil, trabalho remoto com times dos EUA e estou aberto a vagas de iOS e de fullstack mobile.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/cesargiupponi/">LinkedIn</a>
+      <a href="https://github.com/cesargiupponi">GitHub</a>
+    </div>
+  </div>
+  <nav class="shelf" aria-label="Meus apps na App Store">
+    <a href="#kickflow"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ab/0a/f8/ab0af8e7-c92c-6f55-bf2b-d0954d06daf1/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/256x256bb.jpg" alt="">KickFlow<small>Futebol</small></a>
+    <a href="#rowrest"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/0a/ff/d60affaf-0578-f427-e265-567c0533b9d7/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg" alt="">Rowrest<small>Crochê</small></a>
+    <a href="#closetwise"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/49/5d/d5495dba-a41a-40c2-3de5-4ce9a1d5a787/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt="">Closetwise<small>Estilo</small></a>
+    <a href="#sciwise"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/7d/40/9a7d40c2-04b6-e9d7-72bd-bbabe6cd79fb/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.jpg" alt="">Sciwise<small>Estudos</small></a>
+  </nav>
+</header>
+
+<section class="app kickflow" id="kickflow" aria-labelledby="kf-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="kf-title">KickFlow</h2>
+      <p class="kind">Meu app de futebol, no ar na App Store</p>
+      <p>Placar ao vivo, classificação, escalações e alertas do Brasileirão, da Libertadores e das principais ligas da Europa. Sem anúncios e sem apostas. Desenhei, construí e mantenho o app sozinho: do Figma em branco à App Store em 3 semanas.</p>
+      <ul>
+        <li>SwiftUI e concorrência do Swift 6, mais de 75% de cobertura de testes</li>
+        <li>Live Activities e notificações push com os lances do jogo</li>
+        <li>Backend em TypeScript no Firebase</li>
+        <li>Feito sozinho, com agentes de IA no meu próprio harness e CI em toda mudança</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/kickflow-futebol-e-resultados/id6778988090">Ver na App Store</a>
+      <a class="store ghost" href="https://kickflow.app.br">Site</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5d/2e/41/5d2e41f0-fdc9-1103-3b64-3c55f15e6ca7/01.png/400x0w.jpg" alt="Tela inicial do KickFlow com a contagem para o próximo jogo">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0c/6f/81/0c6f8169-81bd-b1e7-621a-89d9ac057903/02.png/400x0w.jpg" alt="Tela do KickFlow">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/79/68/68/7968680f-df80-1d18-89ca-8ba8aec78a2b/03.png/400x0w.jpg" alt="Tela do KickFlow">
+    </div>
+  </div>
+</section>
+
+<section class="app rowrest" id="rowrest" aria-labelledby="rr-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="rr-title">Rowrest</h2>
+      <p class="kind">Meu app de crochê e tricô, no ar na App Store</p>
+      <p>Siga as receitas que você já tem, uma carreira por vez. Adicione um PDF, e o Rowrest transforma as instruções escritas numa lista de carreiras e guarda onde você parou. No ar desde novembro de 2026.</p>
+      <ul>
+        <li>SwiftUI para iPhone e iPad</li>
+        <li>Privado de verdade: as receitas ficam no aparelho</li>
+        <li>Assinaturas no app com StoreKit 2</li>
+        <li>Feito sozinho, com os mesmos agentes e o mesmo harness do KickFlow</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/rowrest-crochet-knitting/id6832689022">Ver na App Store</a>
+      <a class="store ghost" href="https://rowrest.web.app">Site</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/f1/bc/67f1bc3f-1372-11cc-b2be-beb0ee38397a/1-rows.png/400x0w.jpg" alt="Rowrest mostrando uma receita como lista de carreiras, com a carreira 5 em destaque">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0e/01/10/0e0110c4-5856-80fe-b1b8-0582fc5a315a/2-place.png/400x0w.jpg" alt="Rowrest guardando onde você parou na receita">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/ec/12/19ec1218-f6ff-f01f-bb04-1ca1fd15809d/3-original.png/400x0w.jpg" alt="Rowrest mostrando a página original do PDF">
+    </div>
+  </div>
+</section>
+
+<section class="app closetwise" id="closetwise" aria-labelledby="cw-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="cw-title">Closetwise</h2>
+      <p class="kind">Meu app de looks, no ar na App Store</p>
+      <p>Não sabe se o look ficou bom? Tire uma foto no espelho e receba uma nota de 0 a 10, um motivo claro e 2 ajustes com roupas que você já tem. Seu closet digital se monta sozinho conforme você usa. No ar desde novembro de 2026.</p>
+      <ul>
+        <li>Nota do look em segundos, com IA</li>
+        <li>Feito para moda masculina e feminina</li>
+        <li>Fotos protegidas antes de sair do celular</li>
+        <li>Sequência, metas e lembretes que viram um hábito diário</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/closetwise-outfit-planner/id6837381202">Ver na App Store</a>
+      <a class="store ghost" href="https://closetwise.app">Site</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/5c/7a/5c5c7ade-f59a-f1bf-c97f-052693d73bdd/closetwise-01.png/400x0w.jpg" alt="Closetwise dando nota 6 de 10 para um look">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/fd/4a/e6fd4a43-cf2d-0795-00bf-335206da92d9/closetwise-02.png/400x0w.jpg" alt="Closetwise sugerindo 2 ajustes com roupas que você já tem">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b0/92/21/b0922133-3463-5166-f22b-9a3e2355cb8d/closetwise-03.png/400x0w.jpg" alt="Closet digital do Closetwise organizado por categoria">
+    </div>
+  </div>
+</section>
+
+<section class="app sciwise" id="sciwise" aria-labelledby="sw-title">
+  <div class="wrap grid">
+    <div>
+      <h2 id="sw-title">Sciwise</h2>
+      <p class="kind">Meu app de estudo para futuros enfermeiros, no ar na App Store</p>
+      <p>Ajuda estudantes a passar na parte de Ciências do TEAS, a prova de entrada da faculdade de enfermagem nos EUA. Aulas animadas curtas e, depois, questões no formato real da prova, com uma explicação clara para cada erro. No ar desde novembro de 2026.</p>
+      <ul>
+        <li>24 aulas narradas de até 90 segundos</li>
+        <li>192 questões de prática, cada uma revisada por uma pessoa</li>
+        <li>Um site gratuito de prática que leva estudantes ao app</li>
+        <li>Produto, design, conteúdo e crescimento, tudo feito por mim</li>
+      </ul>
+      <a class="store" href="https://apps.apple.com/us/app/sciwise-teas-7-science-prep/id6831611143">Ver na App Store</a>
+      <a class="store ghost" href="https://getsciwise.com">Site</a>
+    </div>
+    <div class="shots">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3e/8d/35/3e8d3574-d9df-0c9f-e9db-d2ce59468bf7/sciwise-1.png/400x0w.jpg" alt="Aula animada do Sciwise sobre o fluxo de sangue no coração">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/f4/79/64f47913-f9ee-f6c7-521b-fdf91a40ddb1/sciwise-2.png/400x0w.jpg" alt="Lista de aulas de Ciências do TEAS no Sciwise">
+      <img loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/44/bf/77/44bf7782-5f82-be4a-0672-43935652fb51/sciwise-3.png/400x0w.jpg" alt="Contagem regressiva do Sciwise para a data da prova">
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="plain" aria-labelledby="work-title">
+    <h2 id="work-title">Experiência</h2>
+    <ol class="work">
+      <li>
+        <div class="when">Dez 2025 até hoje</div>
+        <div>
+          <h3><img class="ghost-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/28/e4/42/28e4421f-b689-fbd7-cb0e-3d4ff16e31ad/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/64x64bb.jpg" alt="">Ghost Social <span>Founding Engineer, startup de IA de San Francisco</span></h3>
+          <p>Construí o <a href="https://apps.apple.com/us/app/ghost-social-meet-your-people/id6759635466">app iOS</a> do zero até a App Store, como único engenheiro iOS. Entreguei sugestões de conversa com IA de ponta a ponta, da tela em SwiftUI a um endpoint em Node.js e TypeScript que chama um LLM. Contribuí com a plataforma web de agentes em Next.js.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Mai a dez 2025</div>
+        <div>
+          <h3>MyBambu <span>Engenheiro iOS Sênior, fintech dos EUA</span></h3>
+          <p>Lancei o Bambu Pay: US$ 1,18 milhão processado na semana de lançamento e taxa de sucesso dos pagamentos 30% maior. Feature flags no Remote Config reduziram em 50% a dependência de releases.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Jan a mai 2025</div>
+        <div>
+          <h3>Stone <span>Engenheiro iOS Sênior III</span></h3>
+          <p>Coliderei a migração do design system Jade de SwiftUI para Kotlin Multiplatform em produção. A adoção de componentes subiu de 56% para 63%.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">2019 a 2024</div>
+        <div>
+          <h3>Itaú <span>Engenheiro iOS Sênior, maior banco privado da América Latina</span></h3>
+          <p>Reduzi os erros do chat de 28% para 1% para mais de 1 milhão de clientes. Criei 6 frameworks iOS que reduziram o tempo de desenvolvimento em 30%, e um app novo para gerentes, do zero à produção em 11 meses. Fui mentor de mais de 10 engenheiros. Entrei pela NTT DATA em 2019.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">2014 a 2019</div>
+        <div>
+          <h3>TOTVS e Webdutos <span>Desenvolvedor mobile e backend</span></h3>
+          <p>Publiquei um app de benefícios de saúde na App Store e no Google Play, e criei APIs REST, sistemas em PHP e bancos SQL para clientes de ERP e de engenharia.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="plain" aria-labelledby="story-title">
+    <h2 id="story-title">Um problema que resolvi</h2>
+    <div class="story">
+      <h3>Placar certo na tela de bloqueio</h3>
+      <p>No KickFlow, as atualizações da tela de bloqueio durante um jogo ao vivo podiam chegar fora de ordem. Às vezes o torcedor via um placar antigo e, em casos raros, os alertas do jogo paravam sem nenhum erro.</p>
+      <p>Achei a condição de corrida com Swift Concurrency, fiz as atualizações de cada jogo rodarem em ordem e adicionei uma checagem que descarta atualizações antigas. Agora o placar fica certo do início ao fim do jogo.</p>
+    </div>
+  </section>
+
+  <section class="plain" aria-labelledby="skills-title">
+    <h2 id="skills-title">Com o que eu trabalho</h2>
+    <div class="skills">
+      <div>
+        <h3>iOS</h3>
+        <p>Swift, SwiftUI, UIKit, Swift Concurrency, Combine, MVVM, Swift Package Manager, Live Activities, WidgetKit, App Intents, StoreKit 2, Apple Pay, APNs, Acessibilidade</p>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <p>Node.js, TypeScript, Firebase Cloud Functions, Firestore, REST e WebSockets, SQL, Next.js</p>
+      </div>
+      <div>
+        <h3>IA e entrega</h3>
+        <p>Integração com LLMs, agentes de IA, harness de agentes, Claude Code, desenvolvimento guiado por spec, XCTest, Swift Testing, testes de snapshot, GitHub Actions, Fastlane, Xcode Cloud, TestFlight</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Aberto a vagas Sênior, Staff ou Founding em iOS ou fullstack mobile, do app ao backend. Remoto, do Brasil.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/cesargiupponi/">Fale comigo no LinkedIn</a>
+      <a href="https://github.com/cesargiupponi">GitHub</a>
+    </div>
+  </footer>
+</main>
+
+<script src="/site.js"></script>
+</body>
+</html>
